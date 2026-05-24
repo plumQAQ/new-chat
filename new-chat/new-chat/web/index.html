@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Policy Briefing Agent</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Policy Briefing Agent</h1>
+          <span>Search, crawl, extract, and generate government support policy briefings.</span>
+        </div>
+        <div class="top-actions">
+          <label class="button primary" for="fileInput">Import JSON</label>
+          <input class="file-input" id="fileInput" type="file" accept="application/json,.json" />
+          <button class="button" id="loadSample" type="button">Load Sample</button>
+          <button class="button" id="exportMd" type="button">Export Markdown</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="sidebar">
+          <section class="run-panel" aria-label="Run agent">
+            <div class="control">
+              <label for="runKeywords">Search keywords</label>
+              <input id="runKeywords" type="text" value="扶持政策, 惠企政策, 专项资金, 补贴, 奖补, 申报" />
+            </div>
+            <div class="control two-cols">
+              <div>
+                <label for="maxPages">Max crawl pages</label>
+                <input id="maxPages" type="number" min="1" max="200" value="30" />
+              </div>
+              <div>
+                <label for="bingKey">Bing Search Key</label>
+                <input id="bingKey" type="password" placeholder="Optional" />
+              </div>
+            </div>
+            <div class="control">
+              <label for="manualUrls">Policy URLs or government column URLs</label>
+              <textarea id="manualUrls" rows="4" placeholder="Optional. Paste one URL per line."></textarea>
+            </div>
+            <div class="control">
+              <label for="llmProvider">LLM provider</label>
+              <select id="llmProvider">
+                <option value="gemini">Gemini native</option>
+                <option value="deepseek">DeepSeek</option>
+                <option value="openai">OpenAI-compatible</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="llmEndpoint">LLM endpoint</label>
+              <input id="llmEndpoint" type="url" placeholder="Optional for Gemini/DeepSeek. Required for OpenAI-compatible." />
+            </div>
+            <div class="control two-cols">
+              <div>
+                <label for="llmModel">LLM model</label>
+                <input id="llmModel" type="text" placeholder="Optional" />
+              </div>
+              <div>
+                <label for="llmKey">LLM API key</label>
+                <input id="llmKey" type="password" placeholder="Optional" />
+              </div>
+            </div>
+            <button class="button primary full" id="runAgent" type="button">Run Search And Generate</button>
+            <div class="status" id="runStatus">Ready. You can run the crawler or load sample data.</div>
+            <div class="diagnostics" id="diagnostics"></div>
+          </section>
+
+          <div class="drop-zone" id="dropZone">
+            Drop policy_briefing.json here, or click Import JSON.
+          </div>
+
+          <section class="stats" aria-label="Policy statistics">
+            <div class="stat">
+              <strong id="totalCount">0</strong>
+              <span>Policies</span>
+            </div>
+            <div class="stat">
+              <strong id="deadlineCount">0</strong>
+              <span>With deadline</span>
+            </div>
+            <div class="stat">
+              <strong id="highConfidenceCount">0</strong>
+              <span>High confidence</span>
+            </div>
+            <div class="stat">
+              <strong id="regionCount">0</strong>
+              <span>Regions</span>
+            </div>
+          </section>
+
+          <section class="filters" aria-label="Filters">
+            <div class="control">
+              <label for="keyword">Keyword filter</label>
+              <input id="keyword" type="search" placeholder="Title, target, department, summary" />
+            </div>
+            <div class="control">
+              <label for="region">Region</label>
+              <select id="region">
+                <option value="">All regions</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="support">Support type</label>
+              <select id="support">
+                <option value="">All support types</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="list" id="policyList" aria-label="Policy list"></section>
+        </aside>
+
+        <main class="main">
+          <div id="policyDetail"></div>
+          <section class="output-panel">
+            <div class="output-header">
+              <h2>Generated Briefing</h2>
+              <div class="segmented">
+                <button class="active" id="showMarkdown" type="button">Markdown</button>
+                <button id="showJson" type="button">JSON</button>
+              </div>
+            </div>
+            <pre id="outputText">Run the agent or load sample data to see the generated briefing here.</pre>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

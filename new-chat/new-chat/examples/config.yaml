@@ -1,0 +1,60 @@
+query_keywords:
+  - 扶持政策
+  - 惠企政策
+  - 专项资金
+  - 补贴
+  - 奖补
+  - 申报
+max_candidates_per_source: 30
+max_pages: 80
+timeout_seconds: 12
+user_agent: "PolicyBriefingAgent/0.1 contact=policy-team@example.com"
+# 可选：设置环境变量 BING_SEARCH_KEY 后启用全网搜索。
+bing_search_key_env: BING_SEARCH_KEY
+global_search_domains:
+  - gov.cn
+  - miit.gov.cn
+  - ndrc.gov.cn
+  - mof.gov.cn
+  - most.gov.cn
+sources:
+  - name: 中国政府网
+    base_url: "https://www.gov.cn/"
+    region: 全国
+    level: 国家级
+    sitemap_urls:
+      - "https://www.gov.cn/sitemap.xml"
+    search_urls:
+      - "https://sousuo.www.gov.cn/sousuo/search.shtml?code=17da70961a7&searchWord={keyword}&dataTypeId=107"
+    include_keywords:
+      - 企业
+      - 申报
+      - 补贴
+      - 专项资金
+      - 扶持
+    exclude_keywords:
+      - 解读
+      - 图解
+  - name: 工业和信息化部
+    base_url: "https://www.miit.gov.cn/"
+    region: 全国
+    level: 国家级
+    search_urls:
+      - "https://www.miit.gov.cn/search-front-server/search?websiteid=110000000000000&searchword={keyword}"
+    include_keywords:
+      - 专精特新
+      - 中小企业
+      - 申报
+      - 补贴
+      - 资金
+  - name: 广东省人民政府
+    base_url: "https://www.gd.gov.cn/"
+    region: 广东省
+    level: 省级
+    sitemap_urls:
+      - "https://www.gd.gov.cn/sitemap.xml"
+    include_keywords:
+      - 企业
+      - 奖补
+      - 申报
+      - 专项资金
